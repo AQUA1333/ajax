@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\User-pc\\source\\repos\\AjaxTodoApp\\AjaxTodoApp\\wwwroot\\index.html",
+      "PackagePath": "staticwebassets\\index.html"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.AjaxTodoApp.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.AjaxTodoApp.props",
+      "PackagePath": "build\\AjaxTodoApp.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.AjaxTodoApp.props",
+      "PackagePath": "buildMultiTargeting\\AjaxTodoApp.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.AjaxTodoApp.props",
+      "PackagePath": "buildTransitive\\AjaxTodoApp.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

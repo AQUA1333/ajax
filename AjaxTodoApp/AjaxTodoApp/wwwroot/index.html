@@ -1,0 +1,378 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Учёт задач</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 40px 16px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            overflow: hidden;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #e5e7eb;
+            background: #f9fafb;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 14px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 500;
+            color: #6b7280;
+            border: none;
+            background: none;
+            font-size: 15px;
+        }
+
+            .tab.active {
+                color: #111827;
+                background: #fff;
+                border-bottom: 2px solid #2563eb;
+            }
+
+        .content {
+            padding: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 13px;
+            color: #4b5563;
+            margin-bottom: 5px;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+        }
+
+            input[type="text"]:focus, input[type="password"]:focus {
+                border-color: #2563eb;
+            }
+
+        .hint {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .btn {
+            padding: 9px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #fff;
+            width: 100%;
+        }
+
+            .btn-primary:hover {
+                background: #1d4ed8;
+            }
+
+        .btn-add {
+            background: #2563eb;
+            color: #fff;
+            white-space: nowrap;
+        }
+
+        .btn-outline {
+            background: #fff;
+            border-color: #d1d5db;
+            color: #374151;
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        .error-msg {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #b91c1c;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 24px;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        .add-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 4px;
+            border-bottom: 1px solid #f3f4f6;
+            gap: 10px;
+        }
+
+            li:last-child {
+                border-bottom: none;
+            }
+
+        .task-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+            .task-left input[type="checkbox"] {
+                width: 16px;
+                height: 16px;
+                cursor: pointer;
+            }
+
+        .done {
+            text-decoration: line-through;
+            color: #9ca3af;
+        }
+
+        .del-link {
+            color: #dc2626;
+            background: none;
+            border: none;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 14px;
+            padding: 20px 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="authSection" class="container">
+        <div class="tabs">
+            <button type="button" id="tabLogin" class="tab active">Вход</button>
+            <button type="button" id="tabRegister" class="tab">Регистрация</button>
+        </div>
+        <div class="content">
+            <div id="authError" class="error-msg hidden"></div>
+            <form id="authForm">
+                <div class="form-group">
+                    <span class="field-label">Логин</span>
+                    <input type="text" id="loginInput" placeholder="Введите логин" required>
+                </div>
+                <div class="form-group">
+                    <span class="field-label">Пароль</span>
+                    <input type="password" id="passwordInput" placeholder="Введите пароль" required>
+                    <div id="passHint" class="hint hidden">Минимум 8 символов</div>
+                </div>
+                <button type="submit" id="submitBtn" class="btn btn-primary">Войти</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="appSection" class="container hidden">
+        <div class="top-bar">
+            <span>Аккаунт: <strong id="currentUser"></strong></span>
+            <button type="button" id="logoutBtn" class="btn btn-outline">Выйти</button>
+        </div>
+        <div class="content">
+            <form id="taskForm" class="add-row">
+                <input type="text" id="taskInput" placeholder="Что нужно сделать?" required>
+                <button type="submit" class="btn btn-add">Добавить</button>
+            </form>
+            <ul id="taskList"></ul>
+            <div id="emptyMsg" class="empty-state hidden">Список задач пока пуст</div>
+        </div>
+    </div>
+    <script>
+        let currentUser = localStorage.getItem('user');
+        let authMode = 'login';
+
+        const tabLogin = document.getElementById('tabLogin');
+        const tabRegister = document.getElementById('tabRegister');
+        const authError = document.getElementById('authError');
+        const submitBtn = document.getElementById('submitBtn');
+        const passHint = document.getElementById('passHint');
+
+        function switchMode(mode) {
+            authMode = mode;
+            authError.classList.add('hidden');
+            tabLogin.classList.toggle('active', mode === 'login');
+            tabRegister.classList.toggle('active', mode === 'register');
+            submitBtn.textContent = mode === 'login' ? 'Войти' : 'Создать аккаунт';
+            passHint.classList.toggle('hidden', mode === 'login');
+        }
+
+        tabLogin.addEventListener('click', () => switchMode('login'));
+        tabRegister.addEventListener('click', () => switchMode('register'));
+
+        function showError(msg) {
+            authError.textContent = msg;
+            authError.classList.remove('hidden');
+        }
+
+        function updateUI() {
+            const authSec = document.getElementById('authSection');
+            const appSec = document.getElementById('appSection');
+            if (currentUser) {
+                authSec.classList.add('hidden');
+                appSec.classList.remove('hidden');
+                document.getElementById('currentUser').textContent = currentUser;
+                loadTasks();
+            } else {
+                authSec.classList.remove('hidden');
+                appSec.classList.add('hidden');
+            }
+        }
+
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const login = document.getElementById('loginInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+
+            if (authMode === 'register' && password.length < 8) {
+                showError('Пароль должен состоять минимум из 8 символов');
+                return;
+            }
+
+            const res = await fetch(authMode === 'login' ? '/api/login' : '/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ login, password })
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                currentUser = data.login;
+                localStorage.setItem('user', currentUser);
+                authError.classList.add('hidden');
+                updateUI();
+            } else if (res.status === 401) {
+                showError('Неверный логин или пароль');
+            } else {
+                showError((await res.text()).replace(/"/g, ''));
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            currentUser = null;
+            localStorage.removeItem('user');
+            document.getElementById('loginInput').value = '';
+            document.getElementById('passwordInput').value = '';
+            switchMode('login');
+            updateUI();
+        });
+
+        async function loadTasks() {
+            const res = await fetch('/api/tasks?user=' + encodeURIComponent(currentUser));
+            const tasks = await res.json();
+            const list = document.getElementById('taskList');
+            const emptyMsg = document.getElementById('emptyMsg');
+            list.innerHTML = '';
+
+            if (tasks.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+            emptyMsg.classList.add('hidden');
+
+            tasks.forEach(t => {
+                const li = document.createElement('li');
+                const left = document.createElement('div');
+                left.className = 'task-left';
+                left.onclick = () => fetch('/api/tasks/' + t.id + '/toggle', { method: 'PATCH' }).then(loadTasks);
+
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = t.isDone;
+
+                const span = document.createElement('span');
+                span.textContent = t.title;
+                if (t.isDone) span.className = 'done';
+
+                left.append(cb, span);
+
+                const del = document.createElement('button');
+                del.type = 'button';
+                del.className = 'del-link';
+                del.textContent = 'Удалить';
+                del.onclick = () => fetch('/api/tasks/' + t.id, { method: 'DELETE' }).then(loadTasks);
+
+                li.append(left, del);
+                list.appendChild(li);
+            });
+        }
+
+        document.getElementById('taskForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.getElementById('taskInput');
+            if (!input.value.trim()) return;
+            await fetch('/api/tasks', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ owner: currentUser, title: input.value.trim() })
+            });
+            input.value = '';
+            loadTasks();
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>

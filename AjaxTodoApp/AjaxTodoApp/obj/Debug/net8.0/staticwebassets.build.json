@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "NrrvNjA5DbcoUU+e7nEm6wu3xdpT2thyTjLSSatzRZs=",
+  "Source": "AjaxTodoApp",
+  "BasePath": "_content/AjaxTodoApp",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "AjaxTodoApp\\wwwroot",
+      "Source": "AjaxTodoApp",
+      "ContentRoot": "C:\\Users\\User-pc\\source\\repos\\AjaxTodoApp\\AjaxTodoApp\\wwwroot\\",
+      "BasePath": "_content/AjaxTodoApp",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\User-pc\\source\\repos\\AjaxTodoApp\\AjaxTodoApp\\wwwroot\\index.html",
+      "SourceId": "AjaxTodoApp",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\User-pc\\source\\repos\\AjaxTodoApp\\AjaxTodoApp\\wwwroot\\",
+      "BasePath": "_content/AjaxTodoApp",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    }
+  ]
+}
